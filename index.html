@@ -28,10 +28,21 @@
         </div>
     </nav>
 
-    <main style="min-height: 80vh; padding: 20px;">
-        <h2>Welcome to Ecommerce</h2>
-        <br>
-        <p>This is the Home Page.</p>
+    <main>
+        <div class="banner">
+            <img src="https://via.placeholder.com/1200x300/333/fff?text=Shop+With+Us" alt="Banner" class="banner-img">
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterProduct('all')">All</button>
+            <button class="filter-btn" onclick="filterProduct('men\'s clothing')">Men's Clothing</button>
+            <button class="filter-btn" onclick="filterProduct('women\'s clothing')">Women's Clothing</button>
+            <button class="filter-btn" onclick="filterProduct('jewelery')">Jewelery</button>
+            <button class="filter-btn" onclick="filterProduct('electronics')">Electronics</button>
+        </div>
+
+        <div id="product-container" class="product-grid">
+            </div>
     </main>
 
     <footer class="footer">

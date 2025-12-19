@@ -48,6 +48,25 @@ function renderCart() {
     const finalTotal = totalItems > 0 ? totalPrice + 30 : 0;
     totalAmountSpan.innerText = `$${finalTotal.toFixed(2)}`;
 }
+// 3. Update Quantity Logic
+function updateQty(id, change) {
+    const itemIndex = cart.findIndex(item => item.id === id);
 
+    if (itemIndex > -1) {
+        // Update the quantity
+        cart[itemIndex].qty += change;
+
+        // If quantity drops to 0 or less, remove the item
+        if (cart[itemIndex].qty <= 0) {
+            cart.splice(itemIndex, 1);
+        }
+
+        // Save new state to LocalStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        // Re-render the screen to show changes
+        renderCart();
+    }
+}
 // Initial Render
 renderCart();

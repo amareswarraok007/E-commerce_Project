@@ -90,4 +90,29 @@ function filterProduct(category) {
     }
 }
 // Initialize
+// 4. Add to Cart Logic
+function addToCart(productId) {
+    // Find the product details from the global list using the ID
+    const product = window.allProducts.find(p => p.id === productId);
+    
+    // Get current cart from local storage (or create an empty array if none exists)
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    
+    // Check if item already exists in the cart
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        // If it exists, just increase the quantity
+        existingItem.qty += 1;
+    } else {
+        // If it's new, add it with quantity = 1
+        // We use '...' to copy product properties and add 'qty'
+        cart.push({ ...product, qty: 1 });
+    }
+    
+    // Save the updated cart back to local storage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    
+    alert(`${product.title.substring(0, 10)}... added to cart!`);
+}
 getProducts();

@@ -45,6 +45,49 @@ function renderProducts(products) {
         productContainer.appendChild(card);
     });
 }
+// 3. Filter Logic
+/*function filterProduct(category) {
+    // 1. Update Active Button Style
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+        if (btn.innerText.toLowerCase().includes(category === 'all' ? 'all' : category.split(' ')[0])) {
+            btn.classList.add('active');
+        } else {
+            btn.classList.remove('active');
+        }
+    });
 
+    // 2. Filter Data
+    if (category === 'all') {
+        renderProducts(window.allProducts);
+    } else {
+        const filtered = window.allProducts.filter(product => product.category === category);
+        renderProducts(filtered);
+    }
+}*/
+// 3. Filter Logic (Corrected)
+function filterProduct(category) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    // 1. Update Active Button Style
+    buttons.forEach(btn => {
+        // Remove 'active' from everyone first
+        btn.classList.remove('active');
+        
+        // Check strict match: "All" === "all", "Men's Clothing" === "men's clothing"
+        if (btn.innerText.toLowerCase() === category.toLowerCase()) {
+            btn.classList.add('active');
+        }
+    });
+
+    // 2. Filter Data
+    if (category === 'all') {
+        renderProducts(window.allProducts);
+    } else {
+        // Filter based on the API category
+        const filtered = window.allProducts.filter(product => product.category === category);
+        renderProducts(filtered);
+    }
+}
 // Initialize
 getProducts();
